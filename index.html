@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/50" id="shop-logo" class="logo-img">
+            <div>
+                <h1 id="shop-name">Carregando...</h1>
+                <span id="shop-status" class="status-badge">● Aberto</span>
+            </div>
+        </div>
+        <button id="theme-toggle" style="background:none; border:none; cursor:pointer; color:var(--text-color)">
+            <i data-lucide="moon"></i>
+        </button>
+        <a href="admin.html">Administrativo</a>
+    </header>
+
+    <div class="banner">
+        <h2 id="promo-text">Bem-vindo ao nosso Cardápio!</h2>
+    </div>
+
+    <div class="container">
+        <input type="text" id="search-input" class="search-box" placeholder="O que você deseja comer hoje?">
+        
+        <nav class="categories-nav" id="categories-list">
+            <!-- Gerado via JS -->
+        </nav>
+
+        <div class="products-grid" id="products-grid">
+            <!-- Gerado via JS -->
+        </div>
+    </div>
+
+    <div class="floating-cart" onclick="toggleCart()">
+        <i data-lucide="shopping-cart"></i>
+        <span id="cart-count">0</span> itens - <span id="cart-total-float">R$ 0,00</span>
+    </div>
+
+    <!-- Modal Carrinho -->
+    <div id="cart-modal" class="cart-modal">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+            <h2>Seu Pedido</h2>
+            <button onclick="toggleCart()" style="border:none; background:none; cursor:pointer"><i data-lucide="x"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cart-items-list"></div>
+
+        <div class="cart-footer">
+            <textarea id="order-obs" placeholder="Alguma observação? (Ex: sem cebola)" style="width:100%; margin-bottom:10px; padding:10px; border-radius:8px; border:1px solid var(--border-color)"></textarea>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem; margin-bottom:20px">
+                <span>Total:</span>
+                <span id="cart-total-modal">R$ 0,00</span>
+            </div>
+            <button class="add-btn" onclick="finishOrder()" style="background:#25d366">Finalizar via WhatsApp</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
